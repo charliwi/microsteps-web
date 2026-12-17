@@ -1,16 +1,16 @@
 <!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e2350"><meta name="robots" content="noindex"><title>microsteps · Atlas de neuroquímica</title><link rel="stylesheet" href="atlas.css"></head>
 <body>
-<header><a href="../?atlas=1" class="brand" aria-label="microsteps"><img src="bandada.svg" width="47" alt=""><img src="nombre.png" width="130" alt="microsteps"></a><div class="links"><button id="index">Índice</button><button id="refs">Fuentes <span>↗</span></button></div></header>
+<header><a href="../?atlas=1" class="brand" aria-label="microsteps"><img src="bandada.svg" width="47" alt=""><img src="nombre.png" width="130" alt="microsteps"></a><div class="links"><button id="index">Índice</button><button id="refs">Fuentes</button></div></header>
 <main id="laminas"><article aria-live="polite"><div class="kicker"></div><h1></h1><p id="body"></p><div id="note"></div><div class="choices"></div><button id="focus" hidden></button><button id="go"></button></article>
-<section><div id="figure"><img id="plate" src="b139.webp" alt=""><canvas width="760" height="660" aria-label="Ilustración animada"></canvas></div><div class="caption"><em></em><button id="again" aria-label="Repetir animación">↻</button><button id="stop" aria-label="Pausar animación">Ⅱ</button></div></section>
+<section><div id="figure"><img id="plate" src="b139.webp" alt=""><canvas width="760" height="660" aria-label="Ilustración animada"></canvas></div><div class="caption"><em></em><button id="again" aria-label="Repetir animación">Repetir</button><button id="stop" aria-label="Pausar animación">Pausar</button></div></section>
 </main>
-<footer><button id="before" aria-label="Paso anterior">←</button><div id="steps"></div><button id="after" aria-label="Paso siguiente">→</button></footer>
+<footer><button id="before" aria-label="Paso anterior">Anterior</button><div id="steps"></div><button id="after" aria-label="Paso siguiente">Siguiente</button></footer>
 <dialog><div class="bar"><h2></h2><button id="close" aria-label="Cerrar">×</button></div><div id="content"></div></dialog>
 <template id="sources"><p>Las ilustraciones anatómicas son interpretaciones originales. La escala y el tiempo se ajustan para explicar cada proceso.</p>
 <h3>Lecturas científicas</h3>
-<a href="https://doi.org/10.1146/annurev.med.60.042307.110802" target="_blank" rel="noopener">Berger y cols. · The Expanded Biology of Serotonin ↗</a>
-<a href="https://doi.org/10.1124/pr.115.011478" target="_blank" rel="noopener">Nichols · Psychedelics, 2016 ↗</a>
-<a href="https://doi.org/10.1016/j.cell.2020.08.024" target="_blank" rel="noopener">Kim y cols. · Estructura del receptor 5-HT₂A y su acoplamiento a Gq, 2020 ↗</a>
+<a href="https://doi.org/10.1146/annurev.med.60.042307.110802" target="_blank" rel="noopener">Berger y cols. · The Expanded Biology of Serotonin</a>
+<a href="https://doi.org/10.1124/pr.115.011478" target="_blank" rel="noopener">Nichols · Psychedelics, 2016</a>
+<a href="https://doi.org/10.1016/j.cell.2020.08.024" target="_blank" rel="noopener">Kim y cols. · Estructura del receptor 5-HT₂A y su acoplamiento a Gq, 2020</a>
 <p>La comparación usa los mismos átomos y enlaces de los modelos 3D. Los hemos alineado para facilitar la lectura. Las distancias y los ángulos son esquemáticos. Otros psicodélicos, como la mescalina, tienen estructuras distintas. La forma y la distribución de cargas influyen en la unión.</p><h3>Cómo leer los modelos</h3><p>Los modelos se calcularon con RDKit. Se representa una conformación de cada molécula en su forma neutra convencional. En el organismo, el estado de carga depende del entorno. Las esferas muestran átomos y las varillas indican conexiones, sin distinguir el orden de enlace.</p>
 <p>Las siete hélices, la entrada del ligando y la proteína G están esquematizadas. La animación ilustra la secuencia conceptual y no calcula afinidades, velocidades ni posiciones experimentales.</p></template>
 <script src="molecules.js"></script><script src="atlas.js"></script></body></html>

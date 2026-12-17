@@ -277,7 +277,7 @@ function reset(){
  time=paused?3.8:0;theta=tilt=0;draw()
 }
 function toggle(v){
- paused=v;$('#stop').textContent=paused?'▶':'Ⅱ';$('#stop').setAttribute('aria-label',paused?'Reproducir animación':'Pausar animación')
+ paused=v;$('#stop').textContent=paused?'Reanudar':'Pausar';$('#stop').setAttribute('aria-label',paused?'Reproducir animación':'Pausar animación')
 }
 function btn(title,fn,el){
  const b=document.createElement('button');b.textContent=title;b.onclick=fn;el.append(b);return b
@@ -300,7 +300,7 @@ function show(n){
  if(document.body.classList.contains('reading'))location.hash='atlas';step=n;let s=steps[n]
  $('.kicker').textContent='0'+(n+1)+' / 09   ·   '+s[1]
  $('h1').innerHTML=s[2];$('#body').textContent=s[3];$('#note').textContent=s[4]
- $('#go').innerHTML=s[6]+' <span>'+(step===8?'↺':'→')+'</span>'
+ $('#go').textContent=s[6]
  $('#before').disabled=n===0;$('#after').disabled=n===8
  tabs.forEach((b,i)=>b.setAttribute('aria-current',n===i?'step':'false'))
  const file={0:'b139',4:'407c',5:'hongo'}[n]
