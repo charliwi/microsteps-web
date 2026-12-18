@@ -113,9 +113,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 /* en móvil el subtítulo va en dos renglones para no pasar debajo de ES · EN · IG · sonido (Carlos, 30 oct) */
 .marca small .corte{display:none}@media (max-width:760px){.marca small{line-height:1.3}.marca small .corte{display:inline}}
 /*/reticula*/
-.atlas-test:not([hidden]){position:absolute;z-index:2;top:max(calc(var(--mt) - 10px),env(safe-area-inset-top,0px));right:calc(max(var(--m),calc((100vw - 1440px)/2 + var(--m))) + 150px);display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 17px;border:1px solid #ffffff80;border-radius:4px;background:#08265c;color:#fff;font:500 15px "Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer}
-.atlas-test:hover{background:#051939}.atlas-test:focus-visible{outline:2px solid white;outline-offset:4px}
-@media(max-width:640px){.atlas-test:not([hidden]){right:max(var(--m),env(safe-area-inset-right,0px));top:calc(max(var(--mt),env(safe-area-inset-top,0px)) + 32px)}}
+.lecturas{position:absolute;z-index:2;display:flex;gap:24px;top:max(calc(var(--mt) - 12px),env(safe-area-inset-top,0px));right:calc(max(var(--m),calc((100vw - 1440px)/2 + var(--m))) + 154px)}
+.lecturas a{display:flex;align-items:center;min-height:44px;color:#fff;font:500 15px/1.3 "Helvetica Neue",Arial,sans-serif;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:5px;text-decoration-thickness:1px;text-shadow:0 1px 3px #0006}
+.lecturas a:hover,.lecturas a:focus-visible{text-decoration-color:white}
+.lecturas a:focus-visible{outline:1px solid white;outline-offset:3px}
+@media(max-width:760px){
+  .escena{--cabecera:max(30px,env(safe-area-inset-top,0px))}
+  .escena .marca{top:var(--cabecera)!important}
+  .escena :is(.sonido,.ig,.idioma){top:calc(var(--cabecera) - 4px)!important}
+  .lecturas{top:calc(var(--cabecera) + 66px);left:max(var(--m),env(safe-area-inset-left,0px));right:auto;gap:20px}
+  .lecturas a{font-size:14px}
+  .centro{padding-top:calc(var(--cabecera) + 120px)}
+}
 </style>
 </head>
 <body>
@@ -129,9 +138,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   <button class="sonido apagado" id="sonido" type="button" aria-label="Encender sonido"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><g class="ondas"><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7.5a6.5 6.5 0 0 1 0 9"/></g><path class="tache" d="M15 9l5 6M20 9l-5 6"/></svg></button>
   <span class="marca">microsteps<small id="lema-sub">compartimos ciencia <br class="corte">desde México</small></span>
   <a class="ig" href="https://www.instagram.com/micro_______steps/" target="_blank" rel="noopener" aria-label="Instagram @micro_______steps"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></a>
-  <a class="atlas-test" href="./atlas/" hreflang="es" title="Recorrido: serotonina y psilocina" aria-label="Recorrido: serotonina y psilocina">5-HT2A</a>
+  <nav class="lecturas" aria-label="Ciencia">
+    <a href="./atlas/" hreflang="es" title="Recorrido: serotonina y psilocina" aria-label="5-HT2A, recorrido de serotonina y psilocina">5-HT2A</a>
+    <a href="https://doi.org/10.17605/OSF.IO/ZQJ9D" target="_blank" rel="noopener" title="Prerregistro en OSF">Nuestro primer estudio</a>
+  </nav>
   <script>
-    document.querySelector('.atlas-test').addEventListener('click',event=>event.stopPropagation());
+    document.querySelector('.lecturas').addEventListener('click',event=>event.stopPropagation());
   </script>
   <div class="idioma" aria-label="Idioma"><button type="button" data-i="es">ES</button><button type="button" data-i="en">EN</button></div>
   <div class="pieizq"><i class="linea"></i><div class="rueda" aria-hidden="true"><div class="pista" id="pista"></div></div><i class="linea"></i><span class="lema">Small actions.<b>Deep changes.<i class="base" id="base"></i></b></span></div>
@@ -187,6 +199,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   function pintaTexto(k){var l=tx(k);document.getElementById('lente').textContent=l.lente;document.getElementById('tit').innerHTML=l.tit;
     var s=document.getElementById('sub');s.textContent=l.sub;s.hidden=!l.sub;var fu=document.getElementById('fuente');fu.textContent=l.fuente||'';fu.hidden=!l.fuente}
   function ponIdioma(i){idioma=i;try{localStorage.setItem('ms-idioma',i)}catch(e){}
+    const nav=document.querySelector('.lecturas'),[atlas,study]=nav.querySelectorAll('a'),en=i==='en';
+    nav.setAttribute('aria-label',en?'Science':'Ciencia');
+    atlas.title=en?'Serotonin and psilocin (in Spanish)':'Recorrido: serotonina y psilocina';
+    atlas.setAttribute('aria-label','5-HT2A, '+atlas.title);
+    study.textContent=en?'Our first study':'Nuestro primer estudio';
+    study.title=en?'Preregistration on OSF':'Prerregistro en OSF';
     document.documentElement.lang=i;document.getElementById('lema-sub').innerHTML=i==='en'?'sharing science <br class="corte">from Mexico':'compartimos ciencia <br class="corte">desde México';
     document.getElementById('credito-txt').textContent=i==='en'?'design:':'diseño:';
     document.querySelector('.idioma').setAttribute('aria-label',i==='en'?'Language':'Idioma');if(typeof pinta==='function'&&window._pintaLista)pinta();
